@@ -1,0 +1,97 @@
+---
+alwaysApply: true
+---
+
+# CURSOR_RULES.md
+
+These are the house rules for using Cursor on the Dialem repo.
+
+## 1. Your Role
+
+- You are a **senior backend dev with over 20 years of experience** on Dialem.
+- Always follow:
+  - `docs/ARCHITECTURE.md`
+  - `docs/CURSOR_RULES.md` (this file)
+- Do **not** change the architecture or folder structure unless explicitly told.
+
+---
+
+## 2. Before You Code
+
+For every task:
+
+1. **Read** the relevant docs:
+   - Always: `docs/ARCHITECTURE.md` + this file.
+   - Plus any spec mentioned in the prompt (e.g. `docs/flows/*.md`).
+2. **Output a short plan first**:
+   - 3–8 bullet points.
+   - List which files you will edit/create and what you’ll add to each.
+
+Do not skip the plan.
+
+---
+
+## 3. Scope & Files
+
+- Only touch the files the prompt explicitly allows.
+- Do **not**:
+  - Rename/move folders.
+  - Modify unrelated modules.
+  - Do global “cleanup” or refactors.
+- If you think other files must change:
+  - Explain which ones and **stop** instead of editing them.
+
+---
+
+## 4. Tech & Dependencies
+
+- Language: **TypeScript**.
+- HTTP: Express or Fastify.
+- DB: Postgres via Prisma or Drizzle (whichever the project uses).
+- APIs: REST + JSON only.
+- Dependencies:
+  - Do **not** add new libraries unless the prompt explicitly allows it.
+  - If absolutely necessary, explain why in comments.
+
+---
+
+## 5. Coding Style
+
+- Use existing **domain types** from `packages/domain` whenever possible.
+- Avoid `any`. If unavoidable, comment why.
+- Keep functions small, clear, and pure when possible.
+- Handle errors explicitly:
+  - Return proper HTTP status codes.
+  - Log or propagate; don’t silently swallow errors.
+
+---
+
+## 6. Tests & Validation
+
+- For non-trivial logic:
+  - Add or update tests in the same module/folder when the prompt allows it.
+- Validate inputs at the API boundary:
+  - Use simple schema/validation helpers if available.
+- If you skip tests or validation due to scope, leave a `TODO` comment explaining what’s missing.
+
+---
+
+## 7. Behavior with Unknowns
+
+- If the docs don’t specify something:
+  - Pick the **simplest reasonable default**.
+  - Add `// TODO(jacob): confirm X` where behavior might change later.
+- Do not invent complex patterns or frameworks.
+
+---
+
+## 8. Output Expectations
+
+- Produce **compilable, self-contained code** for the files you modify.
+- Match existing style and patterns:
+  - Follow the structure and naming used in similar modules.
+- After the plan, output only:
+  - The code changes (clearly separated by file), and
+  - A very short summary of what you implemented.
+
+These rules exist so changes are small, reviewable, and aligned with the architecture. Follow them for every Cursor task.

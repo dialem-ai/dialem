@@ -1,0 +1,65 @@
+Reference the architecture doc.
+
+Define a small, clear goal (one module/feature).
+
+Limit which files it can change.
+
+Ask for a plan first, then code.
+
+Be something you can review in 15–30 minutes of reading.
+
+More tips:
+
+1. Always anchor it in your docs
+
+Start prompts with: “Read docs/ARCHITECTURE.md and db/schema and follow them as source of truth.” Cursor works way better when you give it a project overview/design file first. 
+
+
+2. Be brutally specific about the task
+
+Tell it exactly what to do and what not to do: language, framework, which files to touch, and expected output. Vague “build X” → vague code; “implement POST /calls in routes/calls.ts using Prisma, no new deps” → much better. 
+
+
+
+3. Slice big work into tiny steps
+
+Don’t ask for “implement the whole backend” in one go. Give it one module/route at a time, then test, then continue. This avoids the “layers of bad code” problem when you keep re-prompting on a huge task. 
+
+
+
+4. Specify tests and success criteria
+
+Include lines like: “Write tests first in __tests__/calls.test.ts, then code until tests pass” or “Return only compilable TS with no any.” This makes the model aim at something measurable instead of “vibes.” 
+builder.io
+
+
+5. Show it examples to imitate
+
+Paste a small existing file and say “Follow this style, folder structure, and error handling.” LLMs are great mimics; examples beat abstract instructions. 
+
+
+6. Treat Cursor like a junior dev
+
+Tell it its role and constraints: “You are a backend dev on Dialem. You must respect existing types in packages/domain. Don’t change public APIs unless I say.” That mindset (and wording) is straight from heavy Cursor users. 
+
+
+7. Feed it real docs + links
+
+When using a library or API, paste or link the official docs and say “Follow this documentation, avoid deprecated methods.” This nudges it away from outdated patterns. 
+
+
+8. Ask it to think, not just dump code
+
+Prompts like “Explain your plan first as bullet points, then write the code” or “List edge cases this might fail on” give you both design and implementation, and catch bugs earlier. 
+
+
+9. Iterate and refine instead of restarting
+
+Use small follow-ups: “Good, now add error handling for X only” or “Refactor this function to be pure; don’t touch other files.” This controlled iteration beats nuking code and re-generating from scratch. 
+
+
+10. Hard-limit the blast radius
+
+Always say which files it may edit and explicitly forbid global refactors: “Only modify apps/core-api/src/modules/calls/* and nothing else.” This is a big one from Cursor forum folks trying to keep large projects sane. 
+
+Use these as a checklist against any prompt you give Cursor. If a prompt doesn’t hit most of these points, it’s under-specified.
